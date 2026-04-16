@@ -1,0 +1,1844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Partner with MaxIQ — Help Revenue Teams Forecast Better</title>
+  <style>
+    /* ═══════════════════════════════════════════════════════════
+       DESIGN TOKENS  (Spotify-inspired DESIGN.md)
+    ═══════════════════════════════════════════════════════════ */
+    :root {
+      /* Surfaces */
+      --bg-base:     #121212;
+      --bg-surface:  #181818;
+      --bg-elevated: #1f1f1f;
+      --bg-card:     #252525;
+      /* Brand */
+      --green:       #1ed760;
+      --green-dark:  #1db954;
+      /* Text */
+      --text-1:      #ffffff;
+      --text-2:      #b3b3b3;
+      --text-3:      #4d4d4d;
+      /* Borders */
+      --border:      rgba(255,255,255,0.08);
+      --border-mid:  #4d4d4d;
+      --border-lt:   #7c7c7c;
+      /* Shadows */
+      --shadow-sm:   rgba(0,0,0,0.3) 0px 8px 8px;
+      --shadow-lg:   rgba(0,0,0,0.5) 0px 8px 24px;
+      --inset:       rgb(18,18,18) 0px 1px 0px, rgb(124,124,124) 0px 0px 0px 1px inset;
+      /* Radii */
+      --r-pill:  500px;
+      --r-full:  9999px;
+      --r-card:  8px;
+      --r-card-lg: 14px;
+      /* Font */
+      --font: 'Helvetica Neue', helvetica, arial, sans-serif;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       RESET
+    ═══════════════════════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg-base);
+      color: var(--text-1);
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ═══════════════════════════════════════════════════════════
+       LAYOUT
+    ═══════════════════════════════════════════════════════════ */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+    .section    { padding: 96px 0; }
+
+    /* ═══════════════════════════════════════════════════════════
+       BUTTONS  — uppercase + 1.4px tracking per DESIGN.md
+    ═══════════════════════════════════════════════════════════ */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 8px;
+      padding: 13px 28px;
+      border-radius: var(--r-pill);
+      font-family: var(--font);
+      font-size: 13px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 1.4px;
+      cursor: pointer; border: none; white-space: nowrap;
+      transition: transform 0.12s, background 0.15s, border-color 0.15s, opacity 0.15s;
+      position: relative; overflow: hidden;
+    }
+    .btn::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: rgba(255,255,255,0);
+      transition: background 0.15s;
+    }
+    .btn:hover::after  { background: rgba(255,255,255,0.05); }
+    .btn:hover  { transform: scale(1.03); }
+    .btn:active { transform: scale(0.97); }
+
+    .btn-green  { background: var(--green); color: #000; }
+    .btn-green:hover { background: #22e665; }
+
+    .btn-outline {
+      background: transparent; color: var(--text-1);
+      border: 1px solid var(--border-lt);
+      padding: 12px 28px;
+    }
+    .btn-outline:hover { border-color: var(--text-1); }
+
+    .btn-ghost  { background: var(--bg-elevated); color: var(--text-1); }
+    .btn-ghost:hover { background: #282828; }
+
+    .btn-sm { padding: 9px 20px; font-size: 11px; }
+
+    /* ═══════════════════════════════════════════════════════════
+       SECTION TYPOGRAPHY
+    ═══════════════════════════════════════════════════════════ */
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: var(--green); margin-bottom: 14px;
+    }
+    .eyebrow::before {
+      content: '';
+      width: 18px; height: 1px; background: var(--green);
+    }
+    .eyebrow--center { justify-content: center; }
+    .eyebrow--center::before { display: none; }
+
+    .section-title {
+      font-size: clamp(26px, 3.5vw, 38px);
+      font-weight: 700; line-height: 1.08; letter-spacing: -0.4px;
+    }
+    .section-title--upper {
+      text-transform: uppercase;
+      font-size: clamp(20px, 2.8vw, 30px);
+      letter-spacing: 0.3px; line-height: 1.15;
+    }
+    .section-desc {
+      font-size: 15px; color: var(--text-2);
+      line-height: 1.75; margin-top: 14px;
+    }
+    .section-header--center {
+      text-align: center; max-width: 620px; margin: 0 auto 60px;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       SCROLL ANIMATIONS
+    ═══════════════════════════════════════════════════════════ */
+    .fade-up {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: none; }
+    .fade-up-delay-1 { transition-delay: 0.1s; }
+    .fade-up-delay-2 { transition-delay: 0.2s; }
+    .fade-up-delay-3 { transition-delay: 0.3s; }
+
+    /* ═══════════════════════════════════════════════════════════
+       NAVBAR
+    ═══════════════════════════════════════════════════════════ */
+    .nav {
+      position: sticky; top: 0; z-index: 200;
+      background: rgba(18,18,18,0.93);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav__inner {
+      display: flex; align-items: center;
+      justify-content: space-between; height: 62px;
+    }
+    .nav__logo {
+      display: flex; align-items: center; gap: 9px;
+      font-size: 17px; font-weight: 700; letter-spacing: -0.2px;
+      flex-shrink: 0;
+    }
+    .logo-mark {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--green);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .logo-mark svg { width: 15px; height: 15px; }
+
+    .nav__links {
+      display: flex; align-items: center; gap: 28px;
+    }
+    .nav__links a {
+      font-size: 14px; font-weight: 400;
+      color: var(--text-2);
+      display: flex; align-items: center; gap: 4px;
+      transition: color 0.15s;
+    }
+    .nav__links a:hover { color: var(--text-1); }
+    .chevron { font-size: 9px; opacity: 0.5; }
+
+    .nav__actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .nav__actions .btn { padding: 9px 18px; font-size: 11px; }
+
+    /* Hamburger */
+    .nav__hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer;
+      padding: 6px; border-radius: 6px;
+    }
+    .nav__hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--text-1); border-radius: 2px;
+      transition: transform 0.25s, opacity 0.25s;
+    }
+    .nav__hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav__hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav__hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile drawer */
+    .nav__drawer {
+      display: none;
+      position: fixed; top: 62px; left: 0; right: 0; bottom: 0;
+      background: var(--bg-base);
+      padding: 32px 24px;
+      flex-direction: column; gap: 4px;
+      border-top: 1px solid var(--border);
+      z-index: 199;
+      overflow-y: auto;
+    }
+    .nav__drawer.open { display: flex; }
+    .nav__drawer a {
+      font-size: 17px; font-weight: 600;
+      color: var(--text-2); padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.15s;
+    }
+    .nav__drawer a:last-child { border-bottom: none; }
+    .nav__drawer a:hover { color: var(--text-1); }
+    .nav__drawer .drawer-actions {
+      display: flex; flex-direction: column; gap: 12px;
+      margin-top: 24px;
+    }
+    .nav__drawer .btn { justify-content: center; width: 100%; }
+
+    /* ═══════════════════════════════════════════════════════════
+       HERO
+    ═══════════════════════════════════════════════════════════ */
+    .hero { padding: 16px 16px 0; }
+    .hero__card {
+      background: var(--bg-surface);
+      border-radius: var(--r-card-lg);
+      border: 1px solid var(--border);
+      padding: 112px 32px 96px;
+      text-align: center;
+      position: relative; overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    /* top glow beam */
+    .hero__card::before {
+      content: '';
+      position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      width: 600px; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(30,215,96,0.4), transparent);
+    }
+    /* radial green ambient */
+    .hero__card::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 55% at 50% -10%, rgba(30,215,96,0.1) 0%, transparent 68%);
+      pointer-events: none;
+    }
+    /* subtle grid texture */
+    .hero__grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+    /* hero background illustrations */
+    .hero__bg-art {
+      position: absolute; inset: 0;
+      pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    .hero__art-left {
+      position: absolute; left: 0; top: 0; bottom: 0;
+      width: 300px; display: flex; align-items: center;
+      -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 60%, transparent 100%);
+      mask-image:         linear-gradient(to right, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 60%, transparent 100%);
+    }
+    .hero__art-left svg { width: 100%; height: auto; }
+    .hero__art-right {
+      position: absolute; right: 0; top: 0; bottom: 0;
+      width: 300px; display: flex; align-items: center;
+      -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 60%, transparent 100%);
+      mask-image:         linear-gradient(to left, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 60%, transparent 100%);
+    }
+    .hero__art-right svg { width: 100%; height: auto; }
+    @media (max-width: 1024px) {
+      .hero__art-left, .hero__art-right { width: 200px; }
+    }
+    @media (max-width: 768px) {
+      .hero__bg-art { display: none; }
+    }
+    .hero__content { position: relative; z-index: 1; }
+    .hero__kicker {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 12px; font-weight: 700; letter-spacing: 1.8px;
+      text-transform: uppercase; color: var(--green);
+      background: rgba(30,215,96,0.08);
+      border: 1px solid rgba(30,215,96,0.2);
+      padding: 5px 14px; border-radius: var(--r-full);
+      margin-bottom: 28px;
+    }
+    .hero__kicker-dot {
+      width: 5px; height: 5px; border-radius: 50%;
+      background: var(--green); animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(0.8); }
+    }
+    .hero__title {
+      font-size: clamp(32px, 5vw, 56px);
+      font-weight: 700; line-height: 1.06; letter-spacing: -0.8px;
+      max-width: 760px; margin: 0 auto 22px;
+    }
+    .hero__title em {
+      font-style: normal; color: var(--green);
+    }
+    .hero__subtitle {
+      font-size: 16px; color: var(--text-2);
+      max-width: 540px; margin: 0 auto 44px; line-height: 1.7;
+    }
+    .hero__actions {
+      display: flex; align-items: center;
+      justify-content: center; gap: 12px; flex-wrap: wrap;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       TRUST LOGOS
+    ═══════════════════════════════════════════════════════════ */
+    .trust { padding: 56px 0 44px; }
+    .trust__label {
+      text-align: center;
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: var(--text-3); margin-bottom: 32px;
+    }
+    .trust__logos {
+      display: flex; align-items: center;
+      justify-content: center; gap: 40px; flex-wrap: wrap;
+    }
+    .trust__logo {
+      display: flex; align-items: center; gap: 9px;
+      color: var(--text-2); opacity: 0.4;
+      transition: opacity 0.2s;
+      user-select: none; cursor: default;
+      flex-shrink: 0;
+    }
+    .trust__logo:hover { opacity: 0.78; }
+    /* icon-only logos */
+    .trust__icon {
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .trust__icon svg { display: block; }
+    /* wordmark-only logos */
+    .trust__wordmark {
+      font-size: 16px; font-weight: 700;
+      letter-spacing: 0.5px; line-height: 1;
+      white-space: nowrap;
+    }
+    .trust__wordmark--wide { letter-spacing: 5px; }
+    /* icon + text logos */
+    .trust__logo-name {
+      font-size: 15px; font-weight: 700;
+      letter-spacing: 0.2px; line-height: 1;
+      white-space: nowrap;
+    }
+
+    /* Marquee on mobile */
+    @media (max-width: 640px) {
+      .trust__logos {
+        flex-wrap: nowrap;
+        overflow-x: auto; justify-content: flex-start;
+        padding: 0 24px; gap: 28px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .trust__logos::-webkit-scrollbar { display: none; }
+      .trust__logo { flex-shrink: 0; }
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       PARTNERSHIP PROGRAMS
+    ═══════════════════════════════════════════════════════════ */
+    .programs__header {
+      text-align: center; max-width: 720px;
+      margin: 0 auto 64px;
+    }
+    .program-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px; padding: 60px 0;
+      border-top: 1px solid var(--border);
+      align-items: start;
+    }
+    .program-row:last-child { border-bottom: 1px solid var(--border); }
+
+    .program__tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 1.6px; text-transform: uppercase;
+      color: var(--text-2);
+      background: var(--bg-elevated);
+      padding: 5px 12px; border-radius: var(--r-full);
+      margin-bottom: 22px; border: 1px solid var(--border);
+    }
+    .program__dot {
+      width: 5px; height: 5px; border-radius: 50%;
+      background: var(--green);
+    }
+    .program__icon-wrap {
+      width: 54px; height: 54px;
+      background: var(--bg-elevated); border-radius: 12px;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 22px;
+    }
+    .program__icon-wrap svg { width: 24px; height: 24px; }
+    .program__name {
+      font-size: 23px; font-weight: 700; margin-bottom: 14px;
+    }
+    .program__desc {
+      font-size: 14px; color: var(--text-2);
+      line-height: 1.8; margin-bottom: 10px;
+    }
+    .program__why {
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 1.6px; text-transform: uppercase;
+      color: var(--text-2); margin-bottom: 20px;
+    }
+    .program__list {
+      display: flex; flex-direction: column; gap: 14px;
+      margin-bottom: 34px;
+    }
+    .program__item {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 14px; color: var(--text-2); line-height: 1.6;
+    }
+    .check {
+      width: 18px; height: 18px; border-radius: 50%;
+      background: rgba(30,215,96,0.1);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 2px;
+    }
+    .check svg { width: 9px; height: 9px; }
+
+    /* ═══════════════════════════════════════════════════════════
+       PARTNER STORIES  (functional carousel)
+    ═══════════════════════════════════════════════════════════ */
+    .stories { background: var(--bg-surface); }
+
+    .stories__viewport { overflow: hidden; }
+    .stories__track {
+      display: flex;
+      transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+      gap: 0;
+    }
+    .stories__slide {
+      min-width: 100%; display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .story-card {
+      background: var(--bg-elevated);
+      border-radius: var(--r-card);
+      padding: 28px 24px 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column;
+      border: 1px solid var(--border);
+      transition: border-color 0.2s, transform 0.25s, box-shadow 0.25s;
+    }
+    .story-card:hover {
+      border-color: rgba(255,255,255,0.13);
+      transform: translateY(-3px);
+      box-shadow: rgba(0,0,0,0.4) 0px 12px 24px;
+    }
+    .story-card__badge {
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 1.6px; text-transform: uppercase;
+      color: var(--text-3); margin-bottom: 18px;
+    }
+    .story-card__quote-mark {
+      font-size: 36px; line-height: 1;
+      color: var(--green); font-weight: 700;
+      opacity: 0.65; margin-bottom: 6px;
+      font-family: Georgia, serif;
+    }
+    .story-card__quote {
+      font-size: 14px; color: var(--text-1);
+      line-height: 1.8; flex: 1; margin-bottom: 28px;
+    }
+    .story-card__author {
+      display: flex; align-items: center; gap: 12px;
+      border-top: 1px solid var(--border); padding-top: 18px;
+    }
+    .avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: var(--bg-card); border: 1px solid rgba(30,215,96,0.25);
+      color: var(--green); font-size: 13px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .author__name { font-size: 13px; font-weight: 700; }
+    .author__role { font-size: 12px; color: var(--text-2); margin-top: 2px; }
+
+    /* Dots */
+    .stories__nav {
+      display: flex; align-items: center;
+      justify-content: center; gap: 8px; margin-top: 36px;
+    }
+    .stories__dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--border-mid);
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      border: none; padding: 0;
+    }
+    .stories__dot:hover { transform: scale(1.3); }
+    .stories__dot.active { background: var(--green); transform: scale(1.15); }
+
+    /* ═══════════════════════════════════════════════════════════
+       HOW IT WORKS
+    ═══════════════════════════════════════════════════════════ */
+    .how__inner {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 80px; align-items: start;
+    }
+    .how__sticky { position: sticky; top: 88px; }
+    .how__steps  { display: flex; flex-direction: column; }
+
+    .how__step {
+      display: grid; grid-template-columns: 48px 1fr;
+      gap: 20px; padding: 26px 0;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .how__step:first-child { border-top: 1px solid var(--border); }
+
+    .step-num {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid var(--border-mid);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 700; color: var(--text-2);
+      flex-shrink: 0;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .how__step.active .step-num {
+      border-color: var(--green); color: var(--green);
+      background: rgba(30,215,96,0.08);
+    }
+    .step-kicker {
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 1.6px; text-transform: uppercase;
+      color: var(--text-3); margin-bottom: 5px;
+    }
+    .step-title {
+      font-size: 15px; font-weight: 700;
+      color: var(--text-2); transition: color 0.2s;
+    }
+    .how__step.active .step-title { color: var(--text-1); }
+    .step-desc {
+      font-size: 13px; color: var(--text-2); line-height: 1.72;
+      max-height: 0; overflow: hidden; opacity: 0; margin-top: 0;
+      transition: max-height 0.38s ease, opacity 0.3s ease, margin-top 0.2s;
+    }
+    .how__step.active .step-desc {
+      max-height: 140px; opacity: 1; margin-top: 10px;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       CTA BANNER
+    ═══════════════════════════════════════════════════════════ */
+    .cta-banner {
+      background: var(--bg-surface);
+      border-radius: 18px; padding: 96px 48px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      position: relative; overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .cta-banner::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 75% 65% at 50% 50%, rgba(30,215,96,0.06) 0%, transparent 72%);
+      pointer-events: none;
+    }
+    .cta-banner::after {
+      content: '';
+      position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      width: 500px; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(30,215,96,0.35), transparent);
+    }
+    .cta-banner__content { position: relative; z-index: 1; }
+    .cta-banner__title {
+      font-size: clamp(28px, 4.2vw, 48px);
+      font-weight: 700; line-height: 1.08; letter-spacing: -0.4px;
+      margin-bottom: 16px;
+    }
+    .cta-banner__desc {
+      font-size: 15px; color: var(--text-2);
+      max-width: 460px; margin: 0 auto 44px; line-height: 1.75;
+    }
+    .cta-banner__actions {
+      display: flex; align-items: center;
+      justify-content: center; gap: 12px; flex-wrap: wrap;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       FAQs
+    ═══════════════════════════════════════════════════════════ */
+    .faqs { padding: 96px 0 96px; }
+    .faqs__header { text-align: center; margin-bottom: 56px; }
+    .faqs__header .section-desc { max-width: 480px; margin: 14px auto 0; }
+    .faq-list { max-width: 700px; margin: 0 auto; }
+
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-item:first-child { border-top: 1px solid var(--border); }
+
+    .faq-trigger {
+      display: flex; align-items: center; justify-content: space-between;
+      width: 100%; background: none; border: none;
+      color: var(--text-1); font-family: var(--font);
+      font-size: 15px; font-weight: 600;
+      padding: 22px 0; cursor: pointer; text-align: left; gap: 20px;
+      transition: color 0.15s;
+    }
+    .faq-trigger:hover { color: var(--green); }
+
+    .faq-icon {
+      width: 28px; height: 28px; min-width: 28px;
+      border-radius: 50%; border: 1px solid var(--border-mid);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-2);
+      transition: border-color 0.2s, color 0.2s, transform 0.28s;
+    }
+    .faq-icon svg { width: 12px; height: 12px; stroke: currentColor; }
+    .faq-item.open .faq-icon {
+      border-color: var(--green); color: var(--green);
+      transform: rotate(45deg);
+    }
+    .faq-body {
+      font-size: 14px; color: var(--text-2); line-height: 1.8;
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.3s ease;
+    }
+    .faq-item.open .faq-body { max-height: 400px; padding-bottom: 22px; }
+
+    /* ═══════════════════════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════════════════════ */
+    footer {
+      padding: 80px 0 40px;
+      border-top: 1px solid var(--border);
+      margin-top: 96px;
+    }
+    .footer__grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 52px;
+      border-bottom: 1px solid var(--border);
+    }
+    .footer__brand { }
+    .footer__brand-name {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 16px; font-weight: 700; margin-bottom: 10px;
+    }
+    .footer__brand-desc {
+      font-size: 13px; color: var(--text-2);
+      line-height: 1.75; margin-bottom: 18px; max-width: 250px;
+    }
+    /* Email form in footer */
+    .footer__form {
+      display: flex; gap: 8px; margin-bottom: 10px;
+    }
+    .footer__input {
+      flex: 1; min-width: 0;
+      background: var(--bg-elevated);
+      border: none; outline: none;
+      box-shadow: var(--inset);
+      color: var(--text-1); font-family: var(--font);
+      font-size: 13px; padding: 10px 16px;
+      border-radius: var(--r-pill);
+      transition: box-shadow 0.2s;
+    }
+    .footer__input::placeholder { color: var(--text-2); }
+    .footer__input:focus {
+      box-shadow: rgb(18,18,18) 0px 1px 0px, rgb(255,255,255) 0px 0px 0px 1px inset;
+    }
+    .footer__privacy {
+      font-size: 12px; color: var(--text-3); line-height: 1.6;
+    }
+    .footer__col-title {
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: var(--text-1); margin-bottom: 18px;
+    }
+    .footer__links { display: flex; flex-direction: column; gap: 12px; }
+    .footer__links a {
+      font-size: 14px; color: var(--text-2);
+      transition: color 0.15s;
+    }
+    .footer__links a:hover { color: var(--text-1); }
+
+    .footer__social-list { display: flex; flex-direction: column; gap: 12px; }
+    .footer__social-link {
+      display: flex; align-items: center; gap: 9px;
+      font-size: 14px; color: var(--text-2);
+      transition: color 0.15s;
+    }
+    .footer__social-link:hover { color: var(--text-1); }
+    .footer__social-link svg {
+      width: 15px; height: 15px; flex-shrink: 0;
+    }
+
+    .footer__bottom {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 28px; flex-wrap: wrap; gap: 14px;
+    }
+    .footer__copy { font-size: 13px; color: var(--text-3); }
+    .footer__legal { display: flex; gap: 24px; }
+    .footer__legal a {
+      font-size: 13px; color: var(--text-3);
+      transition: color 0.15s;
+    }
+    .footer__legal a:hover { color: var(--text-2); }
+
+    /* ═══════════════════════════════════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════════════════════════════════ */
+    @media (max-width: 1024px) {
+      .how__inner { grid-template-columns: 1fr; gap: 48px; }
+      .how__sticky { position: static; }
+      .footer__grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav__links   { display: none; }
+      .nav__actions .btn-ghost { display: none; }
+      .nav__hamburger { display: flex; }
+      .hero { padding: 12px 12px 0; }
+      .hero__card { padding: 72px 24px 64px; }
+      .section { padding: 72px 0; }
+      .program-row { grid-template-columns: 1fr; gap: 36px; }
+      .stories__slide { grid-template-columns: 1fr; }
+      .footer__grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+      .cta-banner { padding: 64px 28px; }
+      .faqs { padding: 72px 0 72px; }
+    }
+    @media (max-width: 480px) {
+      .container { padding: 0 20px; }
+      .hero__title { font-size: clamp(28px, 8vw, 38px); }
+      .hero__actions { flex-direction: column; align-items: stretch; }
+      .hero__actions .btn { justify-content: center; }
+      .footer__grid { grid-template-columns: 1fr; }
+      .footer__form { flex-direction: column; }
+      .cta-banner { padding: 52px 20px; }
+      .cta-banner__actions { flex-direction: column; align-items: stretch; }
+      .cta-banner__actions .btn { justify-content: center; }
+      .footer__bottom { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       LIGHT THEME — everything except hero
+    ═══════════════════════════════════════════════════════════ */
+
+    /* Page base */
+    body { background: #ffffff; color: #111827; }
+
+    /* ── Navbar ── */
+    .nav { background: rgba(255,255,255,0.97); border-bottom-color: #e5e7eb; }
+    .nav__logo { color: #111827; }
+    .nav__links a { color: #6b7280; }
+    .nav__links a:hover { color: #111827; }
+    .chevron { opacity: 0.4; }
+    .btn-ghost { background: #f3f4f6; color: #111827; }
+    .btn-ghost:hover { background: #e5e7eb; }
+    .nav__hamburger span { background: #111827; }
+    .nav__drawer { background: #ffffff; border-top-color: #e5e7eb; }
+    .nav__drawer a { color: #6b7280; border-bottom-color: #f3f4f6; }
+    .nav__drawer a:hover { color: #111827; }
+
+    /* ── Hero stays dark — keep card dark, just lift the outer wrapper ── */
+    .hero { background: #ffffff; }
+    .hero__title    { color: #ffffff; }
+    .hero__subtitle { color: #b3b3b3; }
+    .hero__card .btn-outline { color: #ffffff; border-color: #7c7c7c; }
+    .hero__card .btn-outline:hover { border-color: #ffffff; }
+
+    /* ── Trust ── */
+    .trust { background: #ffffff; }
+    .trust__label { color: #9ca3af; }
+    .trust__logo { color: #6b7280; }
+    .trust__logo:hover { opacity: 0.95; }
+    .trust__icon { background: #f9fafb; border-color: #e5e7eb; }
+    .trust__wordmark, .trust__logo-name { color: #6b7280; }
+
+    /* ── Section text on white ── */
+    .eyebrow { color: #16a34a; }
+    .eyebrow::before { background: #16a34a; }
+    .section-title { color: #111827; }
+    .section-desc { color: #6b7280; }
+
+    /* ── Programs ── */
+    #programs { background: #ffffff; }
+    .programs__header .section-desc { color: #6b7280; }
+    .program-row { border-top-color: #e5e7eb; }
+    .program-row:last-child { border-bottom-color: #e5e7eb; }
+    .program__tag { color: #6b7280; background: #f9fafb; border-color: #e5e7eb; }
+    .program__dot { background: #16a34a; }
+    .program__icon-wrap { background: #f9fafb; border-color: #e5e7eb; }
+    .program__icon-wrap svg line,
+    .program__icon-wrap svg path,
+    .program__icon-wrap svg rect,
+    .program__icon-wrap svg circle { stroke: #9ca3af; }
+    .program__name { color: #111827; }
+    .program__desc { color: #6b7280; }
+    .program__why  { color: #9ca3af; }
+    .program__item { color: #374151; }
+    .check { background: rgba(22,163,74,0.1); }
+    .check svg polyline { stroke: #16a34a; }
+    .btn-outline { color: #111827; border-color: #d1d5db; }
+    .btn-outline:hover { border-color: #111827; }
+    .btn-outline::after { display: none; }
+
+    /* ── Stories ── */
+    .stories { background: #f9fafb; }
+    .story-card {
+      background: #ffffff; border-color: #e5e7eb;
+      box-shadow: rgba(0,0,0,0.05) 0px 2px 8px;
+    }
+    .story-card:hover {
+      border-color: #d1d5db;
+      box-shadow: rgba(0,0,0,0.1) 0px 8px 24px;
+      transform: translateY(-3px);
+    }
+    .story-card__badge { color: #9ca3af; }
+    .story-card__quote-mark { color: #16a34a; }
+    .story-card__quote { color: #111827; }
+    .story-card__author { border-top-color: #e5e7eb; }
+    .avatar { background: #f0fdf4; border-color: rgba(22,163,74,0.3); color: #16a34a; }
+    .author__name { color: #111827; }
+    .author__role { color: #6b7280; }
+    .stories__dot { background: #d1d5db; }
+    .stories__dot.active { background: #1ed760; }
+    .section-header--center .section-title { color: #111827; }
+
+    /* ── How it works ── */
+    #how-it-works { background: #ffffff; }
+    .how__step { border-bottom-color: #e5e7eb; }
+    .how__step:first-child { border-top-color: #e5e7eb; }
+    .step-num { border-color: #d1d5db; color: #9ca3af; background: transparent; }
+    .how__step.active .step-num {
+      border-color: #16a34a; color: #16a34a;
+      background: rgba(22,163,74,0.08);
+    }
+    .step-kicker { color: #9ca3af; }
+    .step-title { color: #6b7280; }
+    .how__step.active .step-title { color: #111827; }
+    .step-desc { color: #6b7280; }
+    .how__sticky .eyebrow { color: #16a34a; }
+    .how__sticky .eyebrow::before { background: #16a34a; }
+    .how__sticky .section-title { color: #111827; }
+    .how__sticky .section-desc { color: #6b7280; }
+
+    /* ── CTA Banner ── */
+    .cta-banner {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+      box-shadow: rgba(0,0,0,0.04) 0px 4px 24px;
+    }
+    .cta-banner::before {
+      background: radial-gradient(ellipse 75% 65% at 50% 50%, rgba(22,163,74,0.07) 0%, transparent 72%);
+    }
+    .cta-banner::after {
+      background: linear-gradient(90deg, transparent, rgba(22,163,74,0.3), transparent);
+    }
+    .cta-banner__title { color: #111827; }
+    .cta-banner__desc  { color: #374151; }
+
+    /* ── FAQs ── */
+    .faqs { background: #ffffff; }
+    .faqs__header .section-title { color: #111827; }
+    .faqs__header .section-desc  { color: #6b7280; }
+    .faq-item { border-bottom-color: #e5e7eb; }
+    .faq-item:first-child { border-top-color: #e5e7eb; }
+    .faq-trigger { color: #111827; }
+    .faq-trigger:hover { color: #16a34a; }
+    .faq-icon { border-color: #d1d5db; color: #9ca3af; }
+    .faq-item.open .faq-icon { border-color: #16a34a; color: #16a34a; }
+    .faq-body { color: #6b7280; }
+
+    /* ── Footer — keep dark for contrast ── */
+    footer {
+      background: #111827; border-top-color: #1f2937;
+      margin-top: 0;
+    }
+    .footer__grid { border-bottom-color: #1f2937; }
+    .footer__brand-name { color: #ffffff; }
+    .footer__brand-desc { color: #9ca3af; }
+    .footer__input {
+      background: #1f2937; color: #ffffff;
+      box-shadow: rgb(17,24,39) 0px 1px 0px, rgb(75,85,99) 0px 0px 0px 1px inset;
+    }
+    .footer__input::placeholder { color: #6b7280; }
+    .footer__input:focus {
+      box-shadow: rgb(17,24,39) 0px 1px 0px, rgb(156,163,175) 0px 0px 0px 1px inset;
+    }
+    .footer__privacy { color: #4b5563; }
+    .footer__col-title { color: #ffffff; }
+    .footer__links a { color: #9ca3af; }
+    .footer__links a:hover { color: #ffffff; }
+    .footer__social-link { color: #9ca3af; }
+    .footer__social-link:hover { color: #ffffff; }
+    .footer__copy { color: #4b5563; }
+    .footer__legal a { color: #4b5563; }
+    .footer__legal a:hover { color: #9ca3af; }
+    .logo-mark svg line,
+    .logo-mark svg circle { stroke: #000; }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════ NAVBAR ══════════ -->
+<nav class="nav" id="nav">
+  <div class="container nav__inner">
+
+    <a href="#" class="nav__logo">
+      <div class="logo-mark">
+        <svg viewBox="0 0 15 15" fill="none">
+          <circle cx="6" cy="7.5" r="4" stroke="#000" stroke-width="1.6"/>
+          <line x1="9.2" y1="11" x2="12" y2="13.5" stroke="#000" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="11.5" y1="4" x2="14" y2="4" stroke="#000" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="11.5" y1="7.5" x2="14" y2="7.5" stroke="#000" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      MaxIQ
+    </a>
+
+    <ul class="nav__links">
+      <li><a href="#programs">Partners</a></li>
+      <li><a href="#programs">Implement</a></li>
+      <li><a href="#programs">Refer</a></li>
+      <li><a href="#">Resources <span class="chevron">▾</span></a></li>
+    </ul>
+
+    <div class="nav__actions">
+      <a href="#" class="btn btn-ghost">Log in</a>
+      <a href="#programs" class="btn btn-green">Partner</a>
+      <button class="nav__hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+  </div>
+</nav>
+
+<!-- Mobile drawer -->
+<div class="nav__drawer" id="drawer">
+  <a href="#programs">Partners</a>
+  <a href="#programs">Implement</a>
+  <a href="#programs">Refer</a>
+  <a href="#">Resources</a>
+  <div class="drawer-actions">
+    <a href="#" class="btn btn-ghost">Log in</a>
+    <a href="#programs" class="btn btn-green">Become a Partner</a>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ HERO ═════════════ -->
+<section class="hero">
+  <div class="hero__card">
+    <div class="hero__grid"></div>
+
+    <!-- ── Background art ── -->
+    <div class="hero__bg-art">
+
+      <!-- LEFT: Partner network graph -->
+      <div class="hero__art-left">
+        <svg viewBox="0 0 280 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="hubGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%"   stop-color="#1ed760" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="#1ed760" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <!-- Connection lines (draw first, behind nodes) -->
+          <line x1="140" y1="240" x2="52"  y2="110" stroke="#b3b3b3" stroke-width="0.7" opacity="0.25"/>
+          <line x1="140" y1="240" x2="220" y2="135" stroke="#b3b3b3" stroke-width="0.7" opacity="0.25"/>
+          <line x1="140" y1="240" x2="28"  y2="268" stroke="#b3b3b3" stroke-width="0.7" opacity="0.25"/>
+          <line x1="140" y1="240" x2="215" y2="340" stroke="#b3b3b3" stroke-width="0.7" opacity="0.25"/>
+          <line x1="140" y1="240" x2="65"  y2="375" stroke="#b3b3b3" stroke-width="0.7" opacity="0.25"/>
+          <line x1="140" y1="240" x2="148" y2="52"  stroke="#b3b3b3" stroke-width="0.7" opacity="0.2"/>
+          <!-- Secondary cross links -->
+          <line x1="52"  y1="110" x2="148" y2="52"  stroke="#b3b3b3" stroke-width="0.5" opacity="0.14"/>
+          <line x1="220" y1="135" x2="148" y2="52"  stroke="#b3b3b3" stroke-width="0.5" opacity="0.14"/>
+          <line x1="52"  y1="110" x2="28"  y2="268" stroke="#b3b3b3" stroke-width="0.5" opacity="0.12"/>
+          <line x1="215" y1="340" x2="65"  y2="375" stroke="#b3b3b3" stroke-width="0.5" opacity="0.12"/>
+          <line x1="220" y1="135" x2="215" y2="340" stroke="#b3b3b3" stroke-width="0.5" opacity="0.1"/>
+
+          <!-- Animated ping rings on hub -->
+          <circle cx="140" cy="240" r="52" stroke="#1ed760" stroke-width="0.5" opacity="0.08"/>
+          <circle cx="140" cy="240" r="36" stroke="#1ed760" stroke-width="0.7" opacity="0.12"/>
+
+          <!-- Hub glow -->
+          <circle cx="140" cy="240" r="28" fill="url(#hubGlow)"/>
+
+          <!-- Hub node (MaxIQ) -->
+          <circle cx="140" cy="240" r="16" fill="#1ed760" opacity="0.18"/>
+          <circle cx="140" cy="240" r="9"  fill="#1ed760" opacity="0.55"/>
+          <!-- Hub label -->
+          <text x="140" y="244" text-anchor="middle" fill="#1ed760" font-size="7" font-weight="700" opacity="0.9" font-family="Helvetica Neue, sans-serif">MAX</text>
+
+          <!-- Partner node — LP (top-left) -->
+          <circle cx="52"  cy="110" r="18" fill="#252525" stroke="#4d4d4d" stroke-width="0.8" opacity="0.9"/>
+          <text x="52" y="114" text-anchor="middle" fill="#b3b3b3" font-size="8" font-weight="700" font-family="Helvetica Neue, sans-serif">LP</text>
+
+          <!-- Partner node — DK (top-right) -->
+          <circle cx="220" cy="135" r="15" fill="#252525" stroke="#4d4d4d" stroke-width="0.8" opacity="0.9"/>
+          <text x="220" y="139" text-anchor="middle" fill="#b3b3b3" font-size="7" font-weight="700" font-family="Helvetica Neue, sans-serif">DK</text>
+
+          <!-- Partner node — SC (left) -->
+          <circle cx="28"  cy="268" r="13" fill="#252525" stroke="#4d4d4d" stroke-width="0.8" opacity="0.9"/>
+          <text x="28"  y="272" text-anchor="middle" fill="#b3b3b3" font-size="7" font-weight="700" font-family="Helvetica Neue, sans-serif">SC</text>
+
+          <!-- Partner node — TN (bottom-right) -->
+          <circle cx="215" cy="340" r="16" fill="#252525" stroke="#4d4d4d" stroke-width="0.8" opacity="0.9"/>
+          <text x="215" y="344" text-anchor="middle" fill="#b3b3b3" font-size="7" font-weight="700" font-family="Helvetica Neue, sans-serif">TN</text>
+
+          <!-- Partner node — MR (bottom-left) -->
+          <circle cx="65"  cy="375" r="14" fill="#252525" stroke="#4d4d4d" stroke-width="0.8" opacity="0.9"/>
+          <text x="65"  y="379" text-anchor="middle" fill="#b3b3b3" font-size="7" font-weight="700" font-family="Helvetica Neue, sans-serif">MR</text>
+
+          <!-- Partner node — JA (top) -->
+          <circle cx="148" cy="52"  r="12" fill="#252525" stroke="#4d4d4d" stroke-width="0.8" opacity="0.9"/>
+          <text x="148" y="56"  text-anchor="middle" fill="#b3b3b3" font-size="6" font-weight="700" font-family="Helvetica Neue, sans-serif">JA</text>
+
+          <!-- Small role labels beside each node -->
+          <text x="78"  y="107" fill="#b3b3b3" font-size="6.5" opacity="0.45" font-family="Helvetica Neue, sans-serif">Content</text>
+          <text x="238" y="132" fill="#b3b3b3" font-size="6.5" opacity="0.45" font-family="Helvetica Neue, sans-serif">Partner</text>
+          <text x="44"  y="265" fill="#b3b3b3" font-size="6.5" opacity="0.45" font-family="Helvetica Neue, sans-serif">Advisor</text>
+          <text x="234" y="337" fill="#b3b3b3" font-size="6.5" opacity="0.45" font-family="Helvetica Neue, sans-serif">Amb.</text>
+          <text x="82"  y="372" fill="#b3b3b3" font-size="6.5" opacity="0.45" font-family="Helvetica Neue, sans-serif">RevOps</text>
+        </svg>
+      </div>
+
+      <!-- RIGHT: Revenue forecast chart -->
+      <div class="hero__art-right">
+        <svg viewBox="0 0 280 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%"   stop-color="#1ed760" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="#1ed760" stop-opacity="0.04"/>
+            </linearGradient>
+            <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%"   stop-color="#1ed760" stop-opacity="0.18"/>
+              <stop offset="100%" stop-color="#1ed760" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Horizontal grid lines -->
+          <line x1="10" y1="150" x2="270" y2="150" stroke="#b3b3b3" stroke-width="0.5" opacity="0.1"/>
+          <line x1="10" y1="200" x2="270" y2="200" stroke="#b3b3b3" stroke-width="0.5" opacity="0.1"/>
+          <line x1="10" y1="250" x2="270" y2="250" stroke="#b3b3b3" stroke-width="0.5" opacity="0.1"/>
+          <line x1="10" y1="300" x2="270" y2="300" stroke="#b3b3b3" stroke-width="0.5" opacity="0.1"/>
+          <line x1="10" y1="350" x2="270" y2="350" stroke="#b3b3b3" stroke-width="0.5" opacity="0.1"/>
+          <!-- Baseline axis -->
+          <line x1="10" y1="390" x2="270" y2="390" stroke="#b3b3b3" stroke-width="0.8" opacity="0.2"/>
+
+          <!-- Bars (ascending, Q1→Q6) -->
+          <rect x="18"  y="340" width="26" height="50" rx="3" fill="#b3b3b3" opacity="0.1"/>
+          <rect x="58"  y="315" width="26" height="75" rx="3" fill="#b3b3b3" opacity="0.1"/>
+          <rect x="98"  y="285" width="26" height="105" rx="3" fill="#b3b3b3" opacity="0.12"/>
+          <rect x="138" y="255" width="26" height="135" rx="3" fill="#b3b3b3" opacity="0.13"/>
+          <rect x="178" y="215" width="26" height="175" rx="3" fill="url(#barGrad)" opacity="0.9"/>
+          <rect x="218" y="170" width="26" height="220" rx="3" fill="url(#barGrad)" opacity="0.9"/>
+
+          <!-- Area under curve -->
+          <path d="M31 338 C55 320 75 308 111 280 C147 252 165 218 191 210 C217 202 231 168 231 168 L231 390 L31 390 Z"
+            fill="url(#areaGrad)" opacity="0.7"/>
+
+          <!-- Trend line (bezier) -->
+          <path d="M31 338 C55 320 75 308 111 280 C147 252 165 218 191 210 C210 204 224 170 231 168"
+            stroke="#1ed760" stroke-width="1.8" stroke-linecap="round" opacity="0.6"/>
+
+          <!-- Data point dots -->
+          <circle cx="31"  cy="338" r="3.5" fill="#1ed760" opacity="0.35"/>
+          <circle cx="71"  cy="314" r="3.5" fill="#1ed760" opacity="0.4"/>
+          <circle cx="111" cy="280" r="3.5" fill="#1ed760" opacity="0.45"/>
+          <circle cx="151" cy="254" r="3.5" fill="#1ed760" opacity="0.5"/>
+          <circle cx="191" cy="210" r="3.5" fill="#1ed760" opacity="0.6"/>
+          <!-- Peak dot with glow -->
+          <circle cx="231" cy="168" r="8"   fill="#1ed760" opacity="0.12"/>
+          <circle cx="231" cy="168" r="4.5" fill="#1ed760" opacity="0.75"/>
+
+          <!-- Peak badge: ↑ 2.4x -->
+          <rect x="195" y="138" width="52" height="20" rx="5" fill="#1f1f1f" stroke="#1ed760" stroke-width="0.8" opacity="0.85"/>
+          <text x="221" y="152" text-anchor="middle" fill="#1ed760" font-size="8.5" font-weight="700" font-family="Helvetica Neue, sans-serif" opacity="0.9">↑ 2.4×</text>
+
+          <!-- X-axis labels -->
+          <text x="31"  y="406" text-anchor="middle" fill="#b3b3b3" font-size="7" opacity="0.4" font-family="Helvetica Neue, sans-serif">Q1</text>
+          <text x="71"  y="406" text-anchor="middle" fill="#b3b3b3" font-size="7" opacity="0.4" font-family="Helvetica Neue, sans-serif">Q2</text>
+          <text x="111" y="406" text-anchor="middle" fill="#b3b3b3" font-size="7" opacity="0.4" font-family="Helvetica Neue, sans-serif">Q3</text>
+          <text x="151" y="406" text-anchor="middle" fill="#b3b3b3" font-size="7" opacity="0.4" font-family="Helvetica Neue, sans-serif">Q4</text>
+          <text x="191" y="406" text-anchor="middle" fill="#b3b3b3" font-size="7" opacity="0.5" font-family="Helvetica Neue, sans-serif">Q5</text>
+          <text x="231" y="406" text-anchor="middle" fill="#1ed760" font-size="7" opacity="0.65" font-family="Helvetica Neue, sans-serif">Q6</text>
+
+          <!-- Y-axis label -->
+          <text x="14" y="170" fill="#b3b3b3" font-size="6.5" opacity="0.35" font-family="Helvetica Neue, sans-serif">Revenue</text>
+        </svg>
+      </div>
+
+    </div>
+    <!-- ── /Background art ── -->
+
+    <div class="hero__content">
+      <div class="hero__kicker">
+        <span class="hero__kicker-dot"></span>
+        Partner Program
+      </div>
+      <h1 class="hero__title">Partner with MaxIQ to help revenue teams <em>forecast better</em> and execute smarter</h1>
+      <p class="hero__subtitle">Implement MaxIQ for clients, refer qualified companies, or find a MaxIQ expert to improve forecasting, pipeline visibility, and post-sales intelligence.</p>
+      <div class="hero__actions">
+        <a href="#programs" class="btn btn-green">Become a partner</a>
+        <a href="#directory" class="btn btn-outline">Find an expert</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ TRUST LOGOS ══════ -->
+<div class="trust">
+  <div class="container">
+    <p class="trust__label">Trusted by MaxIQ</p>
+    <div class="trust__logos">
+
+      <!-- ubicquia — wordmark with period -->
+      <span class="trust__logo">
+        <span class="trust__wordmark" style="font-style:italic; font-weight:800; letter-spacing:-0.5px;">
+          ubic<span style="font-style:normal;">quia</span>.
+        </span>
+      </span>
+
+      <!-- CETU — spiral swirl icon + wordmark -->
+      <span class="trust__logo">
+        <span class="trust__icon">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+            <!-- outer ring -->
+            <path d="M11 2.5 A8.5 8.5 0 1 1 2.5 11" stroke="#b3b3b3" stroke-width="1.6" stroke-linecap="round"/>
+            <!-- mid ring -->
+            <path d="M11 5.5 A5.5 5.5 0 1 1 5.5 11" stroke="#b3b3b3" stroke-width="1.5" stroke-linecap="round"/>
+            <!-- inner ring -->
+            <path d="M11 8.5 A2.5 2.5 0 1 1 8.5 11" stroke="#b3b3b3" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="trust__logo-name" style="font-size:15px; font-weight:900; letter-spacing:1.5px;">CETU</span>
+      </span>
+
+      <!-- superna — S-arrow icon + wordmark -->
+      <span class="trust__logo">
+        <span class="trust__icon">
+          <svg width="18" height="22" viewBox="0 0 18 22" fill="none">
+            <!-- S-shaped double arrow path -->
+            <path d="M14 4 C14 4 9 4 6 7 C3 10 8 12 9 13 C10 14 14 16 11 19 C8 22 4 20 4 20"
+              stroke="#b3b3b3" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+            <!-- top arrow head -->
+            <polyline points="11,2 14,4 12,7" stroke="#b3b3b3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+        </span>
+        <span class="trust__logo-name" style="font-weight:700;">superna</span>
+      </span>
+
+      <!-- Commvault — 3D hexagon icon + wordmark -->
+      <span class="trust__logo">
+        <span class="trust__icon">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+            <!-- hexagon outline -->
+            <path d="M11 2 L19 6.5 L19 15.5 L11 20 L3 15.5 L3 6.5 Z"
+              stroke="#b3b3b3" stroke-width="1.5" stroke-linejoin="round"/>
+            <!-- inner horizontal line (3D shelf) -->
+            <line x1="3" y1="11" x2="11" y2="15.5" stroke="#b3b3b3" stroke-width="1.2" stroke-linecap="round"/>
+            <line x1="19" y1="11" x2="11" y2="15.5" stroke="#b3b3b3" stroke-width="1.2" stroke-linecap="round"/>
+            <line x1="11" y1="2" x2="11" y2="15.5" stroke="#b3b3b3" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="trust__logo-name" style="font-weight:700;">Commvault<sup style="font-size:8px; vertical-align:super; opacity:0.7">®</sup></span>
+      </span>
+
+      <!-- snowflake — 6-spoke asterisk + wordmark -->
+      <span class="trust__logo">
+        <span class="trust__icon">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+            <!-- 6 spokes -->
+            <line x1="11" y1="2"   x2="11" y2="20"  stroke="#b3b3b3" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="2.34" y1="6.5"  x2="19.66" y2="15.5" stroke="#b3b3b3" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="2.34" y1="15.5" x2="19.66" y2="6.5"  stroke="#b3b3b3" stroke-width="1.6" stroke-linecap="round"/>
+            <!-- cross nubs on each spoke -->
+            <line x1="8"  y1="4.3"  x2="11" y2="2"   stroke="#b3b3b3" stroke-width="1.3" stroke-linecap="round"/>
+            <line x1="14" y1="4.3"  x2="11" y2="2"   stroke="#b3b3b3" stroke-width="1.3" stroke-linecap="round"/>
+            <line x1="8"  y1="17.7" x2="11" y2="20"  stroke="#b3b3b3" stroke-width="1.3" stroke-linecap="round"/>
+            <line x1="14" y1="17.7" x2="11" y2="20"  stroke="#b3b3b3" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="trust__logo-name" style="font-weight:600; letter-spacing:-0.2px;">snowflake<sup style="font-size:8px; vertical-align:super; opacity:0.7">®</sup></span>
+      </span>
+
+      <!-- VAST — bold wide wordmark -->
+      <span class="trust__logo">
+        <span class="trust__wordmark trust__wordmark--wide" style="font-size:17px; font-weight:900;">VAST</span>
+      </span>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ PROGRAMS ═════════ -->
+<section class="section" id="programs">
+  <div class="container">
+
+    <div class="programs__header fade-up">
+      <p class="eyebrow eyebrow--center">MaxIQ</p>
+      <h2 class="section-title section-title--upper">Partnership programs for revenue operators, consultants, and creators</h2>
+      <p class="section-desc">From implementation to referrals to content collaboration, MaxIQ offers simple ways to partner with us and help revenue teams improve forecasting and visibility.</p>
+    </div>
+
+    <!-- ── Implementation Partner ── -->
+    <div class="program-row fade-up">
+      <div>
+        <span class="program__tag"><span class="program__dot"></span>Implementation</span>
+        <div class="program__icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="3.2" stroke="#b3b3b3" stroke-width="1.5"/>
+            <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M5.05 5.05l1.77 1.77M17.18 17.18l1.77 1.77M5.05 18.95l1.77-1.77M17.18 6.82l1.77-1.77" stroke="#b3b3b3" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="program__name">Implementation Partner</h3>
+        <p class="program__desc">For consultants, agencies, and revenue operators who want to help clients implement MaxIQ and improve forecasting, pipeline visibility, and post-sales execution.</p>
+        <p class="program__desc">Use MaxIQ to support revenue teams with better forecast process, stronger inspection workflows, and clearer visibility from pipeline to renewal.</p>
+      </div>
+      <div>
+        <p class="program__why">Why join</p>
+        <ul class="program__list">
+          <li class="program__item">
+            <span class="check"><svg viewBox="0 0 10 10" fill="none"><polyline points="2,5 4,7.5 8,2.5" stroke="#1ed760" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            Revenue share on referred and supported accounts
+          </li>
+          <li class="program__item">
+            <span class="check"><svg viewBox="0 0 10 10" fill="none"><polyline points="2,5 4,7.5 8,2.5" stroke="#1ed760" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            Partner enablement and dedicated onboarding support
+          </li>
+          <li class="program__item">
+            <span class="check"><svg viewBox="0 0 10 10" fill="none"><polyline points="2,5 4,7.5 8,2.5" stroke="#1ed760" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            Featured listing in the MaxIQ partner directory
+          </li>
+          <li class="program__item">
+            <span class="check"><svg viewBox="0 0 10 10" fill="none"><polyline points="2,5 4,7.5 8,2.5" stroke="#1ed760" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            Early access to product updates and roadmap sessions
+          </li>
+        </ul>
+        <a href="#" class="btn btn-outline btn-sm">Apply as a partner</a>
+      </div>
+    </div>
+
+    <!-- ── Ambassador ── -->
+    <div class="program-row fade-up fade-up-delay-1">
+      <div>
+        <span class="program__tag"><span class="program__dot"></span>Referrals</span>
+        <div class="program__icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none">
+            <circle cx="8"  cy="7"  r="3" stroke="#b3b3b3" stroke-width="1.5"/>
+            <circle cx="16" cy="7"  r="3" stroke="#b3b3b3" stroke-width="1.5"/>
+            <path d="M2 20c0-3.31 2.69-6 6-6" stroke="#b3b3b3" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M16 14c3.31 0 6 2.69 6 6" stroke="#b3b3b3" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M10 17l2 2 2-2" stroke="#b3b3b3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="12" y1="14" x2="12" y2="19" stroke="#b3b3b3" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="program__name">Ambassador</h3>
+        <p class="program__desc">For advisors, consultants, operators, and community voices who know revenue teams struggling with forecast accuracy, deal visibility, or pipeline risk and want to refer them to MaxIQ.</p>
+        <p class="program__desc">This path is built for partners who want to open doors and drive qualified introductions without doing hands-on implementation.</p>
+      </div>
+      <div>
+        <p class="program__why">Why join</p>
+        <ul class="program__list">
+          <li class="program__item">
+            <span class="check"><svg viewBox="0 0 10 10" fill="none"><polyline points="2,5 4,7.5 8,2.5" stroke="#1ed760" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            Commission on qualified closed referrals
+          </li>
+          <li class="program__item">
+            <span class="check"><svg viewBox="0 0 10 10" fill="none"><polyline points="2,5 4,7.5 8,2.5" stroke="#1ed760" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            No delivery or implementation work required
+          </li>
+          <li class="program__item">
+            <span class="check"><svg viewBox="0 0 10 10" fill="none"><polyline points="2,5 4,7.5 8,2.5" stroke="#1ed760" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            Access to product updates, messaging, and partner resources
+          </li>
+          <li class="program__item">
+            <span class="check"><svg viewBox="0 0 10 10" fill="none"><polyline points="2,5 4,7.5 8,2.5" stroke="#1ed760" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            Flexible, low-lift way to work with MaxIQ
+          </li>
+        </ul>
+        <a href="#" class="btn btn-outline btn-sm">Become an ambassador</a>
+      </div>
+    </div>
+
+    <!-- ── Content Creator ── -->
+    <div class="program-row fade-up fade-up-delay-2">
+      <div>
+        <span class="program__tag"><span class="program__dot"></span>Content</span>
+        <div class="program__icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="3" width="18" height="18" rx="2.5" stroke="#b3b3b3" stroke-width="1.5"/>
+            <line x1="7" y1="8"  x2="17" y2="8"  stroke="#b3b3b3" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="7" y1="12" x2="17" y2="12" stroke="#b3b3b3" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="7" y1="16" x2="13" y2="16" stroke="#b3b3b3" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="program__name">Content Creator</h3>
+        <p class="program__desc">For creators, operators, and educators who publish content for RevOps, sales, and revenue leaders and want to partner with MaxIQ on useful, credible content.</p>
+        <p class="program__desc">Create content with MaxIQ around forecasting, pipeline inspection, revenue execution, and post-sales visibility while building your audience and working with a brand that speaks to modern revenue teams.</p>
+      </div>
+      <div>
+        <p class="program__why">Why join</p>
+        <ul class="program__list">
+          <li class="program__item">
+            <span class="check"><svg viewBox="0 0 10 10" fill="none"><polyline points="2,5 4,7.5 8,2.5" stroke="#1ed760" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            Paid content and campaign collaboration opportunities
+          </li>
+          <li class="program__item">
+            <span class="check"><svg viewBox="0 0 10 10" fill="none"><polyline points="2,5 4,7.5 8,2.5" stroke="#1ed760" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            Early access to product stories, launches, and insights
+          </li>
+          <li class="program__item">
+            <span class="check"><svg viewBox="0 0 10 10" fill="none"><polyline points="2,5 4,7.5 8,2.5" stroke="#1ed760" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            Co-branded content, distribution, and amplification support
+          </li>
+          <li class="program__item">
+            <span class="check"><svg viewBox="0 0 10 10" fill="none"><polyline points="2,5 4,7.5 8,2.5" stroke="#1ed760" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            A chance to create content useful to real revenue teams
+          </li>
+        </ul>
+        <a href="#" class="btn btn-outline btn-sm">Apply as a content creator</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ PARTNER STORIES ══ -->
+<section class="section stories" id="stories">
+  <div class="container">
+
+    <div class="section-header--center fade-up">
+      <p class="eyebrow eyebrow--center">Partner stories</p>
+      <h2 class="section-title">How partners grow with MaxIQ</h2>
+      <p class="section-desc">See how consultants, ambassadors, and creators work with MaxIQ to help revenue teams improve forecasting and visibility.</p>
+    </div>
+
+    <div class="stories__viewport fade-up fade-up-delay-1">
+      <div class="stories__track" id="storiesTrack">
+
+        <!-- Slide 1 -->
+        <div class="stories__slide">
+          <div class="story-card">
+            <p class="story-card__badge">Content creator</p>
+            <div class="story-card__quote-mark">&ldquo;</div>
+            <p class="story-card__quote">My audience kept asking for something more useful than another dashboard. MaxIQ gave me a real story to talk about. The content landed because the problem is real and the product actually helps.</p>
+            <div class="story-card__author">
+              <div class="avatar">LP</div>
+              <div>
+                <div class="author__name">Lena Park</div>
+                <div class="author__role">RevOps educator, 28k followers</div>
+              </div>
+            </div>
+          </div>
+          <div class="story-card">
+            <p class="story-card__badge">Full service partner</p>
+            <div class="story-card__quote-mark">&ldquo;</div>
+            <p class="story-card__quote">Most tools sound the same when you create content in this category. MaxIQ was different. It gave me something practical to say about forecasting and deal risk, and the audience responded to that.</p>
+            <div class="story-card__author">
+              <div class="avatar">DK</div>
+              <div>
+                <div class="author__name">Daniel Kim</div>
+                <div class="author__role">Principal, Apex GTM</div>
+              </div>
+            </div>
+          </div>
+          <div class="story-card">
+            <p class="story-card__badge">Ambassador</p>
+            <div class="story-card__quote-mark">&ldquo;</div>
+            <p class="story-card__quote">It is easier to create content when the product solves a real operating problem. With MaxIQ, I was not forcing a story. The ideas around forecasting, inspection, and revenue visibility were already strong.</p>
+            <div class="story-card__author">
+              <div class="avatar">TN</div>
+              <div>
+                <div class="author__name">Tanya Nair</div>
+                <div class="author__role">Independent sales advisor</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="stories__slide">
+          <div class="story-card">
+            <p class="story-card__badge">Implementation partner</p>
+            <div class="story-card__quote-mark">&ldquo;</div>
+            <p class="story-card__quote">We brought MaxIQ into three client engagements in the first month. Every RevOps lead we spoke to immediately understood the problem it was solving. It shortened our sales cycle significantly.</p>
+            <div class="story-card__author">
+              <div class="avatar">MR</div>
+              <div>
+                <div class="author__name">Marcus Reid</div>
+                <div class="author__role">Founder, Pipeline & Co.</div>
+              </div>
+            </div>
+          </div>
+          <div class="story-card">
+            <p class="story-card__badge">Ambassador</p>
+            <div class="story-card__quote-mark">&ldquo;</div>
+            <p class="story-card__quote">The referral process is genuinely simple. I introduced two CROs to the team, both closed within 6 weeks. The commissions are meaningful and there is zero delivery work on my side.</p>
+            <div class="story-card__author">
+              <div class="avatar">SC</div>
+              <div>
+                <div class="author__name">Sofia Chen</div>
+                <div class="author__role">GTM advisor, 12+ portfolio companies</div>
+              </div>
+            </div>
+          </div>
+          <div class="story-card">
+            <p class="story-card__badge">Content creator</p>
+            <div class="story-card__quote-mark">&ldquo;</div>
+            <p class="story-card__quote">My newsletter covers pipeline intelligence for VP Sales. MaxIQ co-sponsored two deep-dive issues and the engagement was the highest I'd seen. They understood the audience and stayed out of the way.</p>
+            <div class="story-card__author">
+              <div class="avatar">JA</div>
+              <div>
+                <div class="author__name">Jamie Asante</div>
+                <div class="author__role">Revenue Ops Weekly, 42k subscribers</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="stories__slide">
+          <div class="story-card">
+            <p class="story-card__badge">Full service partner</p>
+            <div class="story-card__quote-mark">&ldquo;</div>
+            <p class="story-card__quote">MaxIQ became a core part of our RevOps practice. Clients who add it see measurable improvement in forecast accuracy within 60 days. That outcome makes it easy to recommend.</p>
+            <div class="story-card__author">
+              <div class="avatar">PV</div>
+              <div>
+                <div class="author__name">Priya Vasquez</div>
+                <div class="author__role">Head of RevOps Practice, Kinetic</div>
+              </div>
+            </div>
+          </div>
+          <div class="story-card">
+            <p class="story-card__badge">Ambassador</p>
+            <div class="story-card__quote-mark">&ldquo;</div>
+            <p class="story-card__quote">I do board advisory work across eight SaaS companies. Every one of them has a forecast accuracy problem. MaxIQ is the first tool I've seen that actually changes the behavior, not just the reporting.</p>
+            <div class="story-card__author">
+              <div class="avatar">BL</div>
+              <div>
+                <div class="author__name">Ben Liu</div>
+                <div class="author__role">Board advisor, ex-CRO</div>
+              </div>
+            </div>
+          </div>
+          <div class="story-card">
+            <p class="story-card__badge">Content creator</p>
+            <div class="story-card__quote-mark">&ldquo;</div>
+            <p class="story-card__quote">The co-branded content process was smooth. One blog post and one webinar. Both drove more traffic to my site than anything I'd published in the prior quarter. Real distribution, not just a logo swap.</p>
+            <div class="story-card__author">
+              <div class="avatar">RL</div>
+              <div>
+                <div class="author__name">Rachel Lowe</div>
+                <div class="author__role">Sales Ops consultant &amp; educator</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="stories__nav" id="storiesNav">
+      <button class="stories__dot active" data-index="0" aria-label="Slide 1"></button>
+      <button class="stories__dot"        data-index="1" aria-label="Slide 2"></button>
+      <button class="stories__dot"        data-index="2" aria-label="Slide 3"></button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ HOW IT WORKS ═════ -->
+<section class="section" id="how-it-works">
+  <div class="container">
+    <div class="how__inner">
+
+      <div class="how__sticky fade-up">
+        <p class="eyebrow">How it works</p>
+        <h2 class="section-title" style="margin-bottom:16px;">How to become a MaxIQ partner</h2>
+        <p class="section-desc">It takes less than a week to get started. Here's what the process looks like — from application to your first client.</p>
+        <a href="#programs" class="btn btn-green" style="margin-top:32px; display:inline-flex;">Apply now</a>
+      </div>
+
+      <div class="how__steps fade-up fade-up-delay-1" id="howSteps">
+
+        <div class="how__step active">
+          <div class="step-num">1</div>
+          <div>
+            <p class="step-kicker">Step one</p>
+            <h3 class="step-title">Apply online</h3>
+            <p class="step-desc">Fill out a short application telling us about your background, clients, and how you plan to work with MaxIQ. It takes about 5 minutes and there's no cost to apply.</p>
+          </div>
+        </div>
+
+        <div class="how__step">
+          <div class="step-num">2</div>
+          <div>
+            <p class="step-kicker">Step two</p>
+            <h3 class="step-title">Meet your partner manager</h3>
+            <p class="step-desc">Once approved, you'll be matched with a dedicated partner manager who will walk you through onboarding, available resources, and help you plan your first engagement.</p>
+          </div>
+        </div>
+
+        <div class="how__step">
+          <div class="step-num">3</div>
+          <div>
+            <p class="step-kicker">Step three</p>
+            <h3 class="step-title">Get enabled on MaxIQ</h3>
+            <p class="step-desc">Access the partner portal, product training, demo environment, and co-branded sales materials. You'll be ready to pitch and implement MaxIQ in days, not weeks.</p>
+          </div>
+        </div>
+
+        <div class="how__step">
+          <div class="step-num">4</div>
+          <div>
+            <p class="step-kicker">Step four</p>
+            <h3 class="step-title">Start working with clients</h3>
+            <p class="step-desc">Bring MaxIQ into your existing client engagements or refer your first revenue team. Your partner manager stays close to help you close and deliver successfully.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ CTA BANNER ═══════ -->
+<section class="section" style="padding-top:0;" id="directory">
+  <div class="container">
+    <div class="cta-banner fade-up">
+      <div class="cta-banner__content">
+        <h2 class="cta-banner__title">Partner with MaxIQ your way</h2>
+        <p class="cta-banner__desc">Whether you want to implement MaxIQ, refer the right teams, or collaborate on content, there is a path built for how you work.</p>
+        <div class="cta-banner__actions">
+          <a href="#programs" class="btn btn-green">Become a partner</a>
+          <a href="#"         class="btn btn-outline">Find an expert</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ FAQs ════════════ -->
+<section class="faqs fade-up" id="faq">
+  <div class="container">
+    <div class="faqs__header">
+      <h2 class="section-title">Frequently asked questions</h2>
+      <p class="section-desc">Everything you need to know about becoming a MaxIQ partner. Can't find the answer you're looking for? <a href="#" style="color:var(--green); text-decoration:underline; text-underline-offset:3px;">Reach out to our team.</a></p>
+    </div>
+
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-trigger">
+          What types of companies are a good fit for the MaxIQ partner program?
+          <span class="faq-icon"><svg viewBox="0 0 12 12" fill="none"><line x1="6" y1="1" x2="6" y2="11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><line x1="1" y1="6" x2="11" y2="6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        </button>
+        <div class="faq-body">MaxIQ partners best with RevOps consultants, GTM advisory firms, sales transformation agencies, and independent operators who work with B2B revenue teams. If your clients are mid-market or enterprise companies with dedicated sales and RevOps functions, and they care about forecast accuracy and pipeline health, there's likely a strong fit.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-trigger">
+          How does the revenue share or commission structure work?
+          <span class="faq-icon"><svg viewBox="0 0 12 12" fill="none"><line x1="6" y1="1" x2="6" y2="11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><line x1="1" y1="6" x2="11" y2="6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        </button>
+        <div class="faq-body">Implementation partners earn revenue share on accounts they refer and support. Ambassador partners earn a commission when their referred company signs a MaxIQ contract. Exact rates are shared during the onboarding call with your partner manager. Payouts are processed monthly with a standard 30-day hold period after a deal closes.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-trigger">
+          Do I need deep technical expertise to implement MaxIQ for clients?
+          <span class="faq-icon"><svg viewBox="0 0 12 12" fill="none"><line x1="6" y1="1" x2="6" y2="11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><line x1="1" y1="6" x2="11" y2="6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        </button>
+        <div class="faq-body">No. MaxIQ is built for RevOps practitioners, not engineers. The primary integration is with your client's CRM (Salesforce, HubSpot, or similar), and the partner enablement program covers everything you need to configure, launch, and support deployments. Most partners are fully enabled within a week of approval.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-trigger">
+          How long does the application and approval process take?
+          <span class="faq-icon"><svg viewBox="0 0 12 12" fill="none"><line x1="6" y1="1" x2="6" y2="11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><line x1="1" y1="6" x2="11" y2="6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        </button>
+        <div class="faq-body">Most applications are reviewed within 2 business days. Once approved, you'll receive a welcome email with a link to schedule your onboarding call with your partner manager. The full onboarding — from application to fully enabled — typically takes under a week.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-trigger">
+          Can I be both an Ambassador and an Implementation Partner?
+          <span class="faq-icon"><svg viewBox="0 0 12 12" fill="none"><line x1="6" y1="1" x2="6" y2="11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><line x1="1" y1="6" x2="11" y2="6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        </button>
+        <div class="faq-body">Yes. Some partners start as ambassadors and graduate to implementation partnerships as their familiarity with the product grows. Others run both tracks simultaneously — referring some opportunities and implementing others. Your partner manager will help you structure the right approach based on your client base and bandwidth.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-trigger">
+          What does the content partner program look like in practice?
+          <span class="faq-icon"><svg viewBox="0 0 12 12" fill="none"><line x1="6" y1="1" x2="6" y2="11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><line x1="1" y1="6" x2="11" y2="6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        </button>
+        <div class="faq-body">Content partnerships typically include sponsored newsletter issues, co-authored articles or guides, webinar collaborations, and social content campaigns. MaxIQ handles distribution amplification and co-branding. Creators retain editorial control. Engagements are scoped on a project basis — there is no lock-in or volume commitment.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-trigger">
+          Is there a cost to join the MaxIQ partner program?
+          <span class="faq-icon"><svg viewBox="0 0 12 12" fill="none"><line x1="6" y1="1" x2="6" y2="11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><line x1="1" y1="6" x2="11" y2="6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        </button>
+        <div class="faq-body">No. There is no fee to apply or to join the partner program at any tier. MaxIQ covers the cost of enablement, demo environments, and co-branded materials. The program is designed to be low-friction — you should be earning before you spend anything.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ FOOTER ══════════ -->
+<footer>
+  <div class="container">
+    <div class="footer__grid">
+
+      <!-- Brand + email -->
+      <div class="footer__brand">
+        <div class="footer__brand-name">
+          <div class="logo-mark" style="width:22px;height:22px;">
+            <svg viewBox="0 0 15 15" fill="none">
+              <circle cx="6" cy="7.5" r="4" stroke="#000" stroke-width="1.6"/>
+              <line x1="9.2" y1="11" x2="12" y2="13.5" stroke="#000" stroke-width="1.6" stroke-linecap="round"/>
+              <line x1="11.5" y1="4"   x2="14" y2="4"   stroke="#000" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="11.5" y1="7.5" x2="14" y2="7.5" stroke="#000" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          MaxIQ
+        </div>
+        <p class="footer__brand-desc">Get partner updates, product releases, and ecosystem news.</p>
+        <form class="footer__form" onsubmit="handleSubscribe(event)">
+          <input class="footer__input" type="email" placeholder="Your email" required />
+          <button type="submit" class="btn btn-green btn-sm">Subscribe</button>
+        </form>
+        <p class="footer__privacy">We respect your privacy and only send what matters.</p>
+      </div>
+
+      <!-- Product -->
+      <div>
+        <p class="footer__col-title">Product</p>
+        <ul class="footer__links">
+          <li><a href="#">ForecastIQ</a></li>
+          <li><a href="#">InspectIQ</a></li>
+          <li><a href="#">EchoIQ</a></li>
+          <li><a href="#">SuccessIQ</a></li>
+          <li><a href="#">Pricing</a></li>
+        </ul>
+      </div>
+
+      <!-- Partners -->
+      <div>
+        <p class="footer__col-title">Partners</p>
+        <ul class="footer__links">
+          <li><a href="#">Become a partner</a></li>
+          <li><a href="#">Expert directory</a></li>
+          <li><a href="#">Partner program</a></li>
+          <li><a href="#">Resources</a></li>
+          <li><a href="#">Documentation</a></li>
+        </ul>
+      </div>
+
+      <!-- Follow us -->
+      <div>
+        <p class="footer__col-title">Follow us</p>
+        <ul class="footer__social-list">
+          <li>
+            <a href="#" class="footer__social-link">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="1" y="1" width="14" height="14" rx="3"/><path d="M9 6H7.5C7.22 6 7 6.22 7 6.5V8h2l-.3 2H7v5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Facebook
+            </a>
+          </li>
+          <li>
+            <a href="#" class="footer__social-link">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="1.5" y="1.5" width="13" height="13" rx="3.5"/><circle cx="8" cy="8" r="2.8"/><circle cx="11.5" cy="4.5" r="0.7" fill="currentColor" stroke="none"/></svg>
+              Instagram
+            </a>
+          </li>
+          <li>
+            <a href="#" class="footer__social-link">
+              <svg viewBox="0 0 16 16" fill="currentColor"><path d="M2.3 2L7 8.3 2 14h1.4l3.9-4.4L10.9 14H14L9.1 7.4 13.7 2h-1.4L8.5 6.1 5.4 2z"/></svg>
+              X
+            </a>
+          </li>
+          <li>
+            <a href="#" class="footer__social-link">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="1" y="1" width="14" height="14" rx="3"/><line x1="4.5" y1="6.5" x2="4.5" y2="11.5" stroke-linecap="round"/><circle cx="4.5" cy="4.3" r="0.7" fill="currentColor" stroke="none"/><path d="M7.5 11.5V8.7C7.5 7.5 8.4 6.5 9.5 6.5S11.5 7.5 11.5 8.7V11.5" stroke-linecap="round"/></svg>
+              LinkedIn
+            </a>
+          </li>
+          <li>
+            <a href="#" class="footer__social-link">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="1" y="3.5" width="14" height="9" rx="3"/><polygon points="6.5,6 10.5,8 6.5,10" fill="currentColor" stroke="none" opacity="0.9"/></svg>
+              YouTube
+            </a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__copy">© 2025 MaxIQ. All rights reserved.</p>
+      <div class="footer__legal">
+        <a href="#">Privacy policy</a>
+        <a href="#">Terms of service</a>
+        <a href="#">Cookie settings</a>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════ JAVASCRIPT ═══════ -->
+<script>
+  /* ── Hamburger / mobile drawer ── */
+  const hamburger = document.getElementById('hamburger');
+  const drawer    = document.getElementById('drawer');
+  hamburger.addEventListener('click', () => {
+    const open = drawer.classList.toggle('open');
+    hamburger.classList.toggle('open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  drawer.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      drawer.classList.remove('open');
+      hamburger.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+
+  /* ── FAQ accordion ── */
+  document.querySelectorAll('.faq-trigger').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item   = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  /* ── How it works accordion ── */
+  document.querySelectorAll('.how__step').forEach(step => {
+    step.addEventListener('click', () => {
+      document.querySelectorAll('.how__step.active').forEach(el => el.classList.remove('active'));
+      step.classList.add('active');
+    });
+  });
+
+  /* ── Stories carousel ── */
+  const track = document.getElementById('storiesTrack');
+  const dots  = document.querySelectorAll('.stories__dot');
+  let current = 0;
+  let autoTimer;
+
+  function goToSlide(idx) {
+    current = idx;
+    track.style.transform = `translateX(-${idx * 100}%)`;
+    dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+  }
+
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      clearInterval(autoTimer);
+      goToSlide(parseInt(dot.dataset.index));
+      startAuto();
+    });
+  });
+
+  function startAuto() {
+    autoTimer = setInterval(() => {
+      goToSlide((current + 1) % dots.length);
+    }, 5000);
+  }
+  startAuto();
+
+  /* Touch swipe support */
+  let touchStartX = 0;
+  track.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+  track.addEventListener('touchend', e => {
+    const delta = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(delta) > 50) {
+      clearInterval(autoTimer);
+      if (delta > 0) goToSlide(Math.min(current + 1, dots.length - 1));
+      else           goToSlide(Math.max(current - 1, 0));
+      startAuto();
+    }
+  }, { passive: true });
+
+  /* ── Scroll animations ── */
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  /* ── Newsletter subscribe ── */
+  function handleSubscribe(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button');
+    const input = e.target.querySelector('input');
+    btn.textContent = 'Done!';
+    btn.style.background = '#1db954';
+    input.value = '';
+    setTimeout(() => {
+      btn.textContent = 'Subscribe';
+      btn.style.background = '';
+    }, 3000);
+  }
+</script>
+
+</body>
+</html>
